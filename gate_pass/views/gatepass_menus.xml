@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_gatepass_main" name="Gate Pass" web_icon="gate_pass,static/description/icon.png"
+              groups="group_gatepass_user" sequence="10"/>
+
+    <menuitem id="menu_gatepass_all" name="All Passes" parent="menu_gatepass_main"
+              action="action_gatepass" sequence="10"/>
+    <menuitem id="menu_gatepass_approval" name="Approval Dashboard" parent="menu_gatepass_main"
+              action="action_gatepass_approval" groups="group_gatepass_approver" sequence="20"/>
+
+    <menuitem id="menu_gatepass_config" name="Configuration" parent="menu_gatepass_main"
+              groups="group_gatepass_manager" sequence="100"/>
+    <menuitem id="menu_gatepass_gates" name="Gates" parent="menu_gatepass_config"
+              action="action_gate_config" sequence="10"/>
+    <menuitem id="menu_gatepass_purposes" name="Purposes" parent="menu_gatepass_config"
+              action="action_purpose_config" sequence="20"/>
+</odoo>
