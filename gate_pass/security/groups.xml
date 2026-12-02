@@ -1,40 +1,65 @@
+
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+
+    <!-- Module Category -->
     <record id="module_category_gatepass" model="ir.module.category">
         <field name="name">Gate Pass</field>
         <field name="description">Vehicle and visitor gate pass management.</field>
         <field name="sequence">40</field>
     </record>
 
-    <!-- Requester: sees and edits ONLY the passes he/she created (user-specific visibility) -->
+    <!-- Security Group Privilege -->
+    <record id="privilege_gatepass" model="res.groups.privilege">
+        <field name="name">Gate Pass</field>
+        <field name="category_id" ref="module_category_gatepass"/>
+    </record>
+
+    <!-- Requester -->
     <record id="group_gatepass_user" model="res.groups">
         <field name="name">User (own passes only)</field>
-        <field name="category_id" ref="module_category_gatepass"/>
-        <field name="comment">Can create gate passes, submit them for approval and see only own passes.</field>
+        <field name="privilege_id" ref="privilege_gatepass"/>
+        <field name="comment">
+            Can create gate passes, submit them for approval and see only own passes.
+        </field>
     </record>
 
-    <!-- Gate staff: sees passes of the gates assigned on the user (or all gates if none assigned) -->
+    <!-- Gate Staff -->
     <record id="group_gatepass_gate_staff" model="res.groups">
         <field name="name">Gate Staff (assigned gates)</field>
-        <field name="category_id" ref="module_category_gatepass"/>
+        <field name="privilege_id" ref="privilege_gatepass"/>
         <field name="implied_ids" eval="[(4, ref('group_gatepass_user'))]"/>
-        <field name="comment">Can mark entry / exit and complete passes. Sees passes of the gates set on the user form; if no gate is set, all gates of the allowed companies.</field>
+        <field name="comment">
+            Can mark entry / exit and complete passes.
+            Sees passes of assigned gates.
+        </field>
     </record>
 
-    <!-- Approver: sees every pass of the allowed companies -->
+    <!-- Approver -->
     <record id="group_gatepass_approver" model="res.groups">
         <field name="name">Approver (all company passes)</field>
-        <field name="category_id" ref="module_category_gatepass"/>
+        <field name="privilege_id" ref="privilege_gatepass"/>
         <field name="implied_ids" eval="[(4, ref('group_gatepass_user'))]"/>
-        <field name="comment">Can approve / reject passes. Sees all passes of the allowed companies.</field>
+        <field name="comment">
+            Can approve / reject passes.
+            Sees all passes of allowed companies.
+        </field>
     </record>
 
-    <!-- Manager: everything + configuration -->
+    <!-- Manager -->
     <record id="group_gatepass_manager" model="res.groups">
         <field name="name">Manager (all + configuration)</field>
-        <field name="category_id" ref="module_category_gatepass"/>
-        <field name="implied_ids" eval="[(4, ref('group_gatepass_gate_staff')), (4, ref('group_gatepass_approver'))]"/>
-        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
-        <field name="comment">Full access to gate passes of the allowed companies and to the configuration (gates, purposes).</field>
+        <field name="privilege_id" ref="privilege_gatepass"/>
+        <field name="implied_ids"
+               eval="[(4, ref('group_gatepass_gate_staff')),
+                      (4, ref('group_gatepass_approver'))]"/>
+        <field name="users"
+               eval="[(4, ref('base.user_root')),
+                      (4, ref('base.user_admin'))]"/>
+        <field name="comment">
+            Full access to gate passes of allowed companies
+            and configuration.
+        </field>
     </record>
+
 </odoo>
