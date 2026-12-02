@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_daily_stock_report_user,daily.stock.report.user,model_daily_stock_report,stock.group_stock_user,1,1,1,1
+access_daily_stock_report_line_user,daily.stock.report.line.user,model_daily_stock_report_line,stock.group_stock_user,1,0,0,0
+access_daily_stock_report_line_manager,daily.stock.report.line.manager,model_daily_stock_report_line,stock.group_stock_manager,1,1,1,1
+access_stock_movement_config_user,stock.movement.config.user,model_stock_movement_config,stock.group_stock_user,1,0,0,0
+access_stock_movement_config_manager,stock.movement.config.manager,model_stock_movement_config,stock.group_stock_manager,1,1,1,1
+access_stock_ledger_wizard_user,stock.ledger.wizard.user,model_stock_ledger_wizard,stock.group_stock_user,1,1,1,1
+access_stock_ledger_line_user,stock.ledger.line.user,model_stock_ledger_line,stock.group_stock_user,1,1,1,1

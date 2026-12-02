@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Section 4: menus live under the standard Inventory app
+        (stock.menu_stock_root), next to the existing Overview, Operations,
+        Products and Configuration top-level menus that the stock module
+        itself already defines.
+    -->
+
+    <menuitem id="menu_daily_stock_ledger_reporting"
+              name="Reporting"
+              parent="stock.menu_stock_root"
+              sequence="40"/>
+
+    <menuitem id="menu_daily_stock_report"
+              name="Daily Stock Report"
+              parent="menu_daily_stock_ledger_reporting"
+              action="action_daily_stock_report"
+              sequence="10"/>
+
+    <menuitem id="menu_stock_ledger"
+              name="Stock Ledger"
+              parent="menu_daily_stock_ledger_reporting"
+              action="action_stock_ledger_wizard"
+              sequence="20"/>
+
+    <menuitem id="menu_daily_stock_ledger_settings"
+              name="Daily Stock Ledger Settings"
+              parent="stock.menu_stock_config_settings"
+              action="action_stock_movement_config"
+              groups="stock.group_stock_manager"
+              sequence="60"/>
+</odoo>
