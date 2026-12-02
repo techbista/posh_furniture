@@ -5,13 +5,14 @@
         <field name="default" eval="False"/>
         <field name="format">A4</field>
         <field name="orientation">Landscape</field>
-        <field name="margin_top">18</field>
-        <field name="margin_bottom">16</field>
+        <field name="margin_top">40</field>
+        <field name="margin_bottom">32</field>
         <field name="margin_left">7</field>
         <field name="margin_right">7</field>
         <field name="header_line" eval="False"/>
-        <field name="header_spacing">20</field>
+        <field name="header_spacing">40</field>
         <field name="dpi">90</field>
+        <field name="css_margins" eval="True"/>
     </record>
 
     <record id="action_report_daily_stock_report_pdf" model="ir.actions.report">
