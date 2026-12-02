@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_daily_stock_report_form" model="ir.ui.view">
+        <field name="name">daily.stock.report.form</field>
+        <field name="model">daily.stock.report</field>
+        <field name="arch" type="xml">
+            <form string="Daily Stock Report">
+                <header>
+                    <button name="action_refresh" type="object" string="Refresh" class="btn-primary"/>
+                    <button name="%(daily_stock_ledger.action_report_daily_stock_report_pdf)d" type="action"
+                            string="Print PDF" invisible="state != 'done'"/>
+                    <button name="action_export_xlsx" type="object" string="Export to Excel"
+                            invisible="state != 'done'"/>
+                    <button name="action_open_pivot" type="object" string="Analyze"
+                            invisible="state != 'done'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Period">
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="breakdown"/>
+                            <field name="group_by"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="timezone"/>
+                        </group>
+                        <group string="Reporting Scope">
+                            <field name="warehouse_ids" widget="many2many_tags"/>
+                            <field name="location_ids" widget="many2many_tags"/>
+                            <field name="product_ids" widget="many2many_tags"/>
+                            <field name="category_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <group string="Summary" invisible="state != 'done'">
+                        <field name="products_reported_count"/>
+                        <field name="fast_moving_count" decoration-success="fast_moving_count > 0"/>
+                        <field name="slow_moving_count" decoration-warning="slow_moving_count > 0"/>
+                        <field name="non_moving_count" decoration-danger="non_moving_count > 0"/>
+                        <field name="generated_at"/>
+                        <field name="generated_by"/>
+                    </group>
+                    <notebook invisible="state != 'done'">
+                        <page string="Report Lines">
+                            <field name="line_ids" readonly="1">
+                                <list decoration-success="movement_status == 'fast'"
+                                      decoration-warning="movement_status == 'slow'"
+                                      decoration-danger="movement_status == 'non_moving'">
+                                    <field name="date" optional="show"/>
+                                    <field name="operation_id" optional="show"/>
+                                    <field name="product_id"/>
+                                    <field name="warehouse_id" optional="show"/>
+                                    <field name="location_id"/>
+                                    <field name="category_id" optional="hide"/>
+                                    <field name="opening_qty" sum="Total"/>
+                                    <field name="vendor_receipt_qty" sum="Total"/>
+                                    <field name="customer_return_qty" sum="Total"/>
+                                    <field name="customer_delivery_qty" sum="Total"/>
+                                    <field name="vendor_return_qty" sum="Total"/>
+                                    <field name="net_adjustment_qty" sum="Total"/>
+                                    <field name="scrap_qty" sum="Total"/>
+                                    <field name="net_transfer_qty" sum="Total"/>
+                                    <field name="manufacturing_other_qty" sum="Total"/>
+                                    <field name="closing_qty" sum="Total"/>
+                                    <field name="uom_id" optional="hide"/>
+                                    <field name="movement_status" widget="badge"
+                                           decoration-success="movement_status == 'fast'"
+                                           decoration-warning="movement_status == 'slow'"
+                                           decoration-danger="movement_status == 'non_moving'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_daily_stock_report_list" model="ir.ui.view">
+        <field name="name">daily.stock.report.list</field>
+        <field name="model">daily.stock.report</field>
+        <field name="arch" type="xml">
+            <list string="Daily Stock Reports">
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="breakdown"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'"/>
+                <field name="generated_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_daily_stock_report_search" model="ir.ui.view">
+        <field name="name">daily.stock.report.search</field>
+        <field name="model">daily.stock.report</field>
+        <field name="arch" type="xml">
+            <search string="Search Daily Stock Reports">
+                <field name="name"/>
+                <field name="warehouse_ids"/>
+                <field name="location_ids"/>
+                <filter string="Generated" name="done" domain="[('state', '=', 'done')]"/>
+                <group>
+                    <filter string="Breakdown" name="group_breakdown" context="{'group_by': 'breakdown'}"/>
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_daily_stock_report" model="ir.actions.act_window">
+        <field name="name">Daily Stock Report</field>
+        <field name="res_model">daily.stock.report</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_done': 0}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Daily Stock Report
+            </p>
+            <p>
+                Select a period, one or more warehouses or locations, then press Refresh to
+                calculate Opening, Vendor Receipts, Customer Returns, Deliveries, Returns,
+                Adjustments, Scrap, Net Transfers, Manufacturing/Other and Closing Stock.
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!--
+        Default classification configuration for the main company. Other
+        companies get their own config lazily via
+        stock.movement.config._get_for_company() the first time a report
+        for them is refreshed, so this record is just a convenience default
+        and never required for the module to work (section 6.2).
+    -->
+    <record id="stock_movement_config_main" model="stock.movement.config">
+        <field name="company_id" ref="base.main_company"/>
+        <field name="evaluation_days">30</field>
+        <field name="fast_threshold">50.0</field>
+        <field name="slow_threshold">1.0</field>
+        <field name="inactivity_days">60</field>
+        <field name="movement_basis">quantity</field>
+        <field name="include_manufacturing" eval="True"/>
+        <field name="include_internal_transfer" eval="False"/>
+    </record>
+</odoo>

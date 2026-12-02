@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        We deliberately reuse stock's own groups (section 14): this module
+        adds no new persona, it only extends what an Inventory User /
+        Inventory Administrator can already see, and record rules below
+        make sure that stays scoped to the companies and warehouses they
+        already have access to.
+    -->
+
+    <record id="rule_daily_stock_report_company" model="ir.rule">
+        <field name="name">Daily Stock Report: multi-company</field>
+        <field name="model_id" ref="model_daily_stock_report"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <record id="rule_daily_stock_report_line_company" model="ir.rule">
+        <field name="name">Daily Stock Report Line: multi-company</field>
+        <field name="model_id" ref="model_daily_stock_report_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <record id="rule_stock_movement_config_company" model="ir.rule">
+        <field name="name">Stock Movement Config: multi-company</field>
+        <field name="model_id" ref="model_stock_movement_config"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="global" eval="True"/>
+    </record>
+
+    <record id="rule_stock_movement_config_write" model="ir.rule">
+        <field name="name">Stock Movement Config: administrators only write</field>
+        <field name="model_id" ref="model_stock_movement_config"/>
+        <field name="groups" eval="[(4, ref('stock.group_stock_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read">1</field>
+        <field name="perm_write">1</field>
+        <field name="perm_create">1</field>
+        <field name="perm_unlink">1</field>
+    </record>
+</odoo>

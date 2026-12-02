@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_daily_stock_report_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Daily Stock Report</h2>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Period:</strong> <span t-out="o.date_from"/> to <span t-out="o.date_to"/><br/>
+                                <strong>Breakdown:</strong> <span t-out="dict(o._fields['breakdown'].selection).get(o.breakdown)"/><br/>
+                                <strong>Warehouses/Locations:</strong>
+                                <span t-out="', '.join((o.warehouse_ids.mapped('name') + o.location_ids.mapped('complete_name')) or ['All'])"/>
+                            </div>
+                            <div class="col-6 text-end">
+                                <strong>Generated:</strong> <span t-out="o.generated_at"/><br/>
+                                <strong>Products Reported:</strong> <span t-out="o.products_reported_count"/><br/>
+                                <strong>Fast / Slow / Non-Moving:</strong>
+                                <span t-out="o.fast_moving_count"/> / <span t-out="o.slow_moving_count"/> / <span t-out="o.non_moving_count"/>
+                            </div>
+                        </div>
+
+                        <t t-set="groups" t-value="o._report_group_lines()"/>
+                        <t t-foreach="groups" t-as="group">
+                            <h4 t-out="group['label']"/>
+                            <table class="table table-sm table-bordered o_report_daily_stock">
+                                <thead>
+                                    <tr>
+                                        <th>Operation</th>
+                                        <th>Reference</th>
+                                        <th>Product</th>
+                                        <th class="text-end">Opening</th>
+                                        <th class="text-end">Vendor</th>
+                                        <th class="text-end">Cust. Returns</th>
+                                        <th class="text-end">Deliveries</th>
+                                        <th class="text-end">Vendor Returns</th>
+                                        <th class="text-end">Adjustments</th>
+                                        <th class="text-end">Scrap</th>
+                                        <th class="text-end">Net Transfer</th>
+                                        <th class="text-end">Mfg/Other</th>
+                                        <th class="text-end">Closing</th>
+                                        <th>UoM</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="group['lines']" t-as="line">
+                                        <tr>
+                                            <td t-out="line.operation_id.name or '-'"/>
+                                            <td t-out="line.product_id.default_code or ''"/>
+                                            <td t-out="line.product_id.display_name"/>
+                                            <td class="text-end" t-out="'%.2f' % line.opening_qty"/>
+                                            <td class="text-end" t-out="'%.2f' % line.vendor_receipt_qty"/>
+                                            <td class="text-end" t-out="'%.2f' % line.customer_return_qty"/>
+                                            <td class="text-end" t-out="'%.2f' % line.customer_delivery_qty"/>
+                                            <td class="text-end" t-out="'%.2f' % line.vendor_return_qty"/>
+                                            <td class="text-end" t-out="'%.2f' % line.net_adjustment_qty"/>
+                                            <td class="text-end" t-out="'%.2f' % line.scrap_qty"/>
+                                            <td class="text-end" t-out="'%.2f' % line.net_transfer_qty"/>
+                                            <td class="text-end" t-out="'%.2f' % line.manufacturing_other_qty"/>
+                                            <td class="text-end" t-out="'%.2f' % line.closing_qty"/>
+                                            <td t-out="line.uom_id.name"/>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                                <tfoot>
+                                    <t t-set="group_totals" t-value="o._opening_closing_totals(group['lines'])"/>
+                                    <tr class="fw-bold">
+                                        <td colspan="3">Subtotal</td>
+                                        <td class="text-end" t-out="'%.2f' % group_totals[0]"/>
+                                        <td class="text-end" t-out="'%.2f' % sum(group['lines'].mapped('vendor_receipt_qty'))"/>
+                                        <td class="text-end" t-out="'%.2f' % sum(group['lines'].mapped('customer_return_qty'))"/>
+                                        <td class="text-end" t-out="'%.2f' % sum(group['lines'].mapped('customer_delivery_qty'))"/>
+                                        <td class="text-end" t-out="'%.2f' % sum(group['lines'].mapped('vendor_return_qty'))"/>
+                                        <td class="text-end" t-out="'%.2f' % sum(group['lines'].mapped('net_adjustment_qty'))"/>
+                                        <td class="text-end" t-out="'%.2f' % sum(group['lines'].mapped('scrap_qty'))"/>
+                                        <td class="text-end" t-out="'%.2f' % sum(group['lines'].mapped('net_transfer_qty'))"/>
+                                        <td class="text-end" t-out="'%.2f' % sum(group['lines'].mapped('manufacturing_other_qty'))"/>
+                                        <td class="text-end" t-out="'%.2f' % group_totals[1]"/>
+                                        <td/>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </t>
+
+                        <h4>Grand Total</h4>
+                        <t t-set="grand_totals" t-value="o._opening_closing_totals(o.line_ids)"/>
+                        <table class="table table-sm table-bordered">
+                            <tr class="fw-bold">
+                                <td>Opening</td>
+                                <td>Vendor</td>
+                                <td>Cust. Returns</td>
+                                <td>Deliveries</td>
+                                <td>Vendor Returns</td>
+                                <td>Adjustments</td>
+                                <td>Scrap</td>
+                                <td>Net Transfer</td>
+                                <td>Mfg/Other</td>
+                                <td>Closing</td>
+                            </tr>
+                            <tr>
+                                <td t-out="'%.2f' % grand_totals[0]"/>
+                                <td t-out="'%.2f' % sum(o.line_ids.mapped('vendor_receipt_qty'))"/>
+                                <td t-out="'%.2f' % sum(o.line_ids.mapped('customer_return_qty'))"/>
+                                <td t-out="'%.2f' % sum(o.line_ids.mapped('customer_delivery_qty'))"/>
+                                <td t-out="'%.2f' % sum(o.line_ids.mapped('vendor_return_qty'))"/>
+                                <td t-out="'%.2f' % sum(o.line_ids.mapped('net_adjustment_qty'))"/>
+                                <td t-out="'%.2f' % sum(o.line_ids.mapped('scrap_qty'))"/>
+                                <td t-out="'%.2f' % sum(o.line_ids.mapped('net_transfer_qty'))"/>
+                                <td t-out="'%.2f' % sum(o.line_ids.mapped('manufacturing_other_qty'))"/>
+                                <td t-out="'%.2f' % grand_totals[1]"/>
+                            </tr>
+                        </table>
+                        <p class="text-muted" t-if="o.breakdown == 'day_by_day'">
+                            <em>Opening/Closing above are each product's first Opening and last Closing
+                            across the whole period (not the sum of every row), so they reconcile with
+                            the Daily Stock Report's own Whole Period total for the same scope.</em>
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

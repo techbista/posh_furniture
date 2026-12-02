@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_stock_ledger_wizard_form" model="ir.ui.view">
+        <field name="name">stock.ledger.wizard.form</field>
+        <field name="model">stock.ledger.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Stock Ledger">
+                <header>
+                    <button name="action_generate" type="object" string="Generate" class="btn-primary"/>
+                    <button name="%(daily_stock_ledger.action_report_stock_ledger_pdf)d" type="action"
+                            string="Print PDF" invisible="not line_ids"/>
+                    <button name="action_export_xlsx" type="object" string="Export to Excel"
+                            invisible="not line_ids"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Period &amp; Scope">
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="warehouse_ids" widget="many2many_tags"/>
+                            <field name="location_ids" widget="many2many_tags"/>
+                        </group>
+                        <group string="Filters">
+                            <field name="product_ids" widget="many2many_tags"/>
+                            <field name="category_ids" widget="many2many_tags"/>
+                            <field name="partner_ids" widget="many2many_tags"/>
+                            <field name="lot_ids" widget="many2many_tags"/>
+                            <field name="transaction_type"/>
+                        </group>
+                    </group>
+                    <notebook invisible="not line_ids">
+                        <page string="Ledger">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="product_id"/>
+                                    <field name="transaction_type" widget="badge"/>
+                                    <field name="partner_id" optional="show"/>
+                                    <field name="picking_id" optional="show"/>
+                                    <field name="lot_id" optional="show"/>
+                                    <field name="location_id" optional="hide"/>
+                                    <field name="location_dest_id" optional="hide"/>
+                                    <field name="qty_in" sum="Total In"/>
+                                    <field name="qty_out" sum="Total Out"/>
+                                    <field name="running_balance"/>
+                                    <field name="responsible_user_id" optional="hide"/>
+                                    <button name="action_open_document" type="object"
+                                            string="Open" icon="fa-external-link"
+                                            invisible="transaction_type == 'opening'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_stock_ledger_wizard" model="ir.actions.act_window">
+        <field name="name">Stock Ledger</field>
+        <field name="res_model">stock.ledger.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+
+</odoo>
