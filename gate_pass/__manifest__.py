@@ -1,0 +1,25 @@
+{
+    'name': 'Gate Pass Management',
+    'version': '19.0.2.0.0',
+    'summary': 'Standalone vehicle & visitor gate pass with approval workflow, '
+               'company-wise and user-specific visibility',
+    'category': 'Operations/Gate Pass',
+    'author': 'Saiyedul Morsalin',
+    'website': 'https://bistaerp.com/',
+    'depends': ['base', 'mail'],
+    'data': [
+        'security/groups.xml',
+        'security/ir.model.access.csv',
+        'security/ir_rule.xml',
+        'data/gatepass_sequence.xml',
+        'views/config_views.xml',
+        'views/gatepass_people_views.xml',
+        'wizard/gatepass_approval.xml',
+        'views/gatepass_views.xml',
+        'views/res_users_views.xml',
+        'views/gatepass_menus.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'license': 'LGPL-3',
+}

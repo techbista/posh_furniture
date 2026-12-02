@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_gatepass_user,gatepass.gatepass user,model_gatepass_gatepass,group_gatepass_user,1,1,1,1
+access_gatepass_manager,gatepass.gatepass manager,model_gatepass_gatepass,group_gatepass_manager,1,1,1,1
+access_gatepass_people_user,gatepass.people user,model_gatepass_people,group_gatepass_user,1,1,1,1
+access_gatepass_people_manager,gatepass.people manager,model_gatepass_people,group_gatepass_manager,1,1,1,1
+access_gate_config_user,gatepass.gate.config user,model_gatepass_gate_config,group_gatepass_user,1,0,0,0
+access_gate_config_manager,gatepass.gate.config manager,model_gatepass_gate_config,group_gatepass_manager,1,1,1,1
+access_purpose_config_user,gatepass.purpose.config user,model_gatepass_purpose_config,group_gatepass_user,1,0,0,0
+access_purpose_config_manager,gatepass.purpose.config manager,model_gatepass_purpose_config,group_gatepass_manager,1,1,1,1
