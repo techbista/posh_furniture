@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_daily_stock_report_line_list" model="ir.ui.view">
+        <field name="name">daily.stock.report.line.list</field>
+        <field name="model">daily.stock.report.line</field>
+        <field name="arch" type="xml">
+            <list string="Daily Stock Report Lines" create="0" edit="0" delete="0">
+                <field name="date"/>
+                <field name="operation_id"/>
+                <field name="product_id"/>
+                <field name="category_id"/>
+                <field name="warehouse_id"/>
+                <field name="location_id"/>
+                <field name="opening_qty" sum="Total"/>
+                <field name="vendor_receipt_qty" sum="Total"/>
+                <field name="customer_return_qty" sum="Total"/>
+                <field name="customer_delivery_qty" sum="Total"/>
+                <field name="vendor_return_qty" sum="Total"/>
+                <field name="net_adjustment_qty" sum="Total"/>
+                <field name="scrap_qty" sum="Total"/>
+                <field name="net_transfer_qty" sum="Total"/>
+                <field name="manufacturing_other_qty" sum="Total"/>
+                <field name="closing_qty" sum="Total"/>
+                <field name="movement_status" widget="badge"
+                       decoration-success="movement_status == 'fast'"
+                       decoration-warning="movement_status == 'slow'"
+                       decoration-danger="movement_status == 'non_moving'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_daily_stock_report_line_pivot" model="ir.ui.view">
+        <field name="name">daily.stock.report.line.pivot</field>
+        <field name="model">daily.stock.report.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Daily Stock Report Analysis">
+                <field name="product_id" type="row"/>
+                <field name="date" type="col"/>
+                <field name="opening_qty" type="measure"/>
+                <field name="vendor_receipt_qty" type="measure"/>
+                <field name="customer_return_qty" type="measure"/>
+                <field name="customer_delivery_qty" type="measure"/>
+                <field name="vendor_return_qty" type="measure"/>
+                <field name="net_adjustment_qty" type="measure"/>
+                <field name="scrap_qty" type="measure"/>
+                <field name="net_transfer_qty" type="measure"/>
+                <field name="manufacturing_other_qty" type="measure"/>
+                <field name="closing_qty" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_daily_stock_report_line_graph" model="ir.ui.view">
+        <field name="name">daily.stock.report.line.graph</field>
+        <field name="model">daily.stock.report.line</field>
+        <field name="arch" type="xml">
+            <graph string="Daily Stock Report Analysis" type="bar">
+                <field name="product_id"/>
+                <field name="closing_qty" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_daily_stock_report_line_search" model="ir.ui.view">
+        <field name="name">daily.stock.report.line.search</field>
+        <field name="model">daily.stock.report.line</field>
+        <field name="arch" type="xml">
+            <search string="Search Report Lines">
+                <field name="product_id"/>
+                <field name="category_id"/>
+                <field name="warehouse_id"/>
+                <field name="location_id"/>
+                <field name="operation_id"/>
+                <field name="report_id"/>
+                <group>
+                    <filter string="Product" name="group_product" context="{'group_by': 'product_id'}"/>
+                    <filter string="Category" name="group_category" context="{'group_by': 'category_id'}"/>
+                    <filter string="Warehouse" name="group_warehouse" context="{'group_by': 'warehouse_id'}"/>
+                    <filter string="Location" name="group_location" context="{'group_by': 'location_id'}"/>
+                    <filter string="Operation" name="group_operation" context="{'group_by': 'operation_id'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'date'}"/>
+                    <filter string="Movement Classification" name="group_status" context="{'group_by': 'movement_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_daily_stock_report" model="report.paperformat">
+        <field name="name">Daily Stock Report Landscape A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">18</field>
+        <field name="margin_bottom">16</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">20</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_daily_stock_report_pdf" model="ir.actions.report">
+        <field name="name">Daily Stock Report</field>
+        <field name="model">daily.stock.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">daily_stock_ledger.report_daily_stock_report_document</field>
+        <field name="report_file">daily_stock_ledger.report_daily_stock_report_document</field>
+        <field name="print_report_name">'Daily Stock Report - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_daily_stock_report"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_daily_stock_report"/>
+    </record>
+</odoo>
