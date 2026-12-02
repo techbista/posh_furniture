@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+      Visibility model
+      ================
+      1. COMPANY-WISE   : global rules (no group) => always AND-ed. A user only sees
+                          records of the companies ticked in the company switcher.
+      2. USER-SPECIFIC  : group rules below are OR-ed together, so a user sees the
+                          union of what each of his/her groups allows.
+                            User      => only own passes (requested_by / creator)
+                            Gate Staff-> passes of the gates assigned on the user
+                                         form (all gates if none assigned)
+                            Approver  => every pass of the allowed companies
+                            Manager   => every pass of the allowed companies
+    -->
+
+    <!-- ===================== gatepass.gatepass ===================== -->
+    <record id="gatepass_company_rule" model="ir.rule">
+        <field name="name">Gate Pass: multi-company</field>
+        <field name="model_id" ref="model_gatepass_gatepass"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="gatepass_rule_user" model="ir.rule">
+        <field name="name">Gate Pass: user sees own passes</field>
+        <field name="model_id" ref="model_gatepass_gatepass"/>
+        <field name="groups" eval="[(4, ref('group_gatepass_user'))]"/>
+        <field name="domain_force">['|', ('requested_by', '=', user.id), ('create_uid', '=', user.id)]</field>
+    </record>
+
+    <record id="gatepass_rule_gate_staff" model="ir.rule">
+        <field name="name">Gate Pass: gate staff sees assigned gates</field>
+        <field name="model_id" ref="model_gatepass_gatepass"/>
+        <field name="groups" eval="[(4, ref('group_gatepass_gate_staff'))]"/>
+        <field name="domain_force">[(1, '=', 1)] if not user.gatepass_gate_ids else [('gate_id', 'in', user.gatepass_gate_ids.ids)]</field>
+    </record>
+
+    <record id="gatepass_rule_approver" model="ir.rule">
+        <field name="name">Gate Pass: approver sees all (allowed companies)</field>
+        <field name="model_id" ref="model_gatepass_gatepass"/>
+        <field name="groups" eval="[(4, ref('group_gatepass_approver'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="gatepass_rule_manager" model="ir.rule">
+        <field name="name">Gate Pass: manager sees all (allowed companies)</field>
+        <field name="model_id" ref="model_gatepass_gatepass"/>
+        <field name="groups" eval="[(4, ref('group_gatepass_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- ======================= gatepass.people ====================== -->
+    <record id="gatepass_people_company_rule" model="ir.rule">
+        <field name="name">Gate Pass People: multi-company</field>
+        <field name="model_id" ref="model_gatepass_people"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="gatepass_people_rule_user" model="ir.rule">
+        <field name="name">Gate Pass People: user sees own passes' people</field>
+        <field name="model_id" ref="model_gatepass_people"/>
+        <field name="groups" eval="[(4, ref('group_gatepass_user'))]"/>
+        <field name="domain_force">['|', ('gatepass_id.requested_by', '=', user.id), ('gatepass_id.create_uid', '=', user.id)]</field>
+    </record>
+
+    <record id="gatepass_people_rule_gate_staff" model="ir.rule">
+        <field name="name">Gate Pass People: gate staff sees assigned gates</field>
+        <field name="model_id" ref="model_gatepass_people"/>
+        <field name="groups" eval="[(4, ref('group_gatepass_gate_staff'))]"/>
+        <field name="domain_force">[(1, '=', 1)] if not user.gatepass_gate_ids else [('gatepass_id.gate_id', 'in', user.gatepass_gate_ids.ids)]</field>
+    </record>
+
+    <record id="gatepass_people_rule_approver" model="ir.rule">
+        <field name="name">Gate Pass People: approver sees all</field>
+        <field name="model_id" ref="model_gatepass_people"/>
+        <field name="groups" eval="[(4, ref('group_gatepass_approver'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <record id="gatepass_people_rule_manager" model="ir.rule">
+        <field name="name">Gate Pass People: manager sees all</field>
+        <field name="model_id" ref="model_gatepass_people"/>
+        <field name="groups" eval="[(4, ref('group_gatepass_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- ======================= configuration ======================= -->
+    <record id="gatepass_gate_config_company_rule" model="ir.rule">
+        <field name="name">Gate Config: multi-company</field>
+        <field name="model_id" ref="model_gatepass_gate_config"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="gatepass_purpose_config_company_rule" model="ir.rule">
+        <field name="name">Purpose Config: multi-company</field>
+        <field name="model_id" ref="model_gatepass_purpose_config"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

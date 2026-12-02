@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_gatepass" model="ir.ui.view">
+        <field name="name">res.users.form.gatepass</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Gate Pass" name="gatepass_access">
+                    <group>
+                        <field name="gatepass_gate_ids" widget="many2many_tags"
+                               options="{'no_create': True}"/>
+                    </group>
+                    <div class="text-muted">
+                        Visibility is controlled by the "Gate Pass" access group on the
+                        Access Rights tab. Gate Staff only see the passes of the gates
+                        selected here (all gates if empty).
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
